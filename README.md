@@ -1201,7 +1201,7 @@ ECC provides **full OpenCode support** including plugins and hooks.
 
 ```bash
 # Install OpenCode
-npm install -g opencode
+npm install -g opencode-ai
 
 # Run in the repository root
 opencode

@@ -180,6 +180,37 @@ Additional specialized skills are shipped in `skills/` but not loaded by default
 - investor-materials
 - investor-outreach
 
+## Local models (Ollama)
+
+1. Install [Ollama](https://ollama.com/) and start it (the app or `ollama serve`).
+2. Pull a coding-oriented model (good default for ECC + tools):
+
+   ```bash
+   ollama pull qwen2.5-coder:7b
+   ```
+
+3. From the **repository root**, apply the OpenCode profile (backs up Anthropic defaults once to `.opencode/opencode.json.bak.ecc-anthropic`):
+
+   ```bash
+   npm run opencode:ollama:apply
+   # or: node scripts/opencode-ollama-apply.js apply --model qwen2.5-coder:7b
+   ```
+
+4. Install the OpenCode CLI if needed: `npm install -g opencode-ai` (see [OpenCode download](https://opencode.ai/download)), then run `opencode` in this repo.
+
+5. In the OpenCode TUI, use `/models` and pick the `ollama/...` entry if the default session model needs switching.
+
+Restore cloud (Anthropic) defaults:
+
+```bash
+npm run opencode:ollama:restore
+```
+
+Optional env overrides: `ECC_OLLAMA_MODEL`, `ECC_OLLAMA_BASE_URL` (must end with `/v1` for Ollama’s OpenAI-compatible API), or `OLLAMA_HOST` (e.g. `http://127.0.0.1:11434`).
+
+Windows launcher (applies Ollama profile then starts OpenCode): `pwsh ./scripts/ecc-opencode.ps1 -Ollama`.
+Unix: `ECC_OPENCODE_OLLAMA=1 ./scripts/ecc-opencode.sh`.
+
 ## Configuration
 
 Full configuration in `opencode.json`:
